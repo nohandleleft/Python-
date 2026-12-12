@@ -6,7 +6,7 @@
 >
 > **20 道题目前都是 AC 通过状态。** 文中出现的 `❌ 修 3 版`、`⚠️ 需修复`、`➖ 代码未提交` 等标记，指的是**对话当轮 AI 给出的审查结论**，不是题目的最终状态——有些题改完后直接提交、没有再回到对话里跟 AI 确认，因此对话记录停在"待修复/待提交"处，但实际都已通过。
 >
-> 20 份最终代码在 `D:\code\python\`，文件名即 LeetCode 英文 slug，与 20 题一一对应（清单见第六节）。**每题正文里的「最终代码」块就是从这里逐字粘贴的**（已逐份比对一致），可直接照抄；正文中另外保留的「对话中提交的第一版 / 第二版」只是审查过程记录，不是最终答案。
+> 20 份最终代码在 `D:\code\python\`，仓库里的文件名是**三位题号前缀 + LeetCode 英文 slug**（本地目录则是不带前缀的 slug 名），与 20 题一一对应（清单见第六节）。**每题正文里的「最终代码」块就是从这里逐字粘贴的**（已逐份比对一致），可直接照抄；正文中另外保留的「对话中提交的第一版 / 第二版」只是审查过程记录，不是最终答案。
 
 | 项 | 内容 |
 |---|---|
@@ -114,7 +114,7 @@ AI 每题的回复结构高度一致，形成了一套可复用的模板：
 - **链接**：<https://leetcode.cn/problems/add-two-numbers/description/>
 - **用户思路**：用链表模拟加法。两个链表已逆序存储，因此直接从表头按顺序相加即可；每一位取 `(a + b + 进位) % 10`，进位取 `// 10`；结果长度至多是两数中较长者的位数或再加一；注意处理链表首尾。
 
-**最终代码**（仓库 `add-two-numbers.py`，已 AC）：
+**最终代码**（仓库 `002-add-two-numbers.py`，已 AC）：
 
 ```python
 # Definition for singly-linked list.
@@ -174,7 +174,7 @@ class Solution:
 - **链接**：<https://leetcode.cn/problems/longest-substring-without-repeating-characters/>
 - **用户思路**：双指针扫描（滑动窗口）。右指针遍历字符串，左指针记录当前左端点；每次加入右侧新字符前，用哈希表检查是否已在窗口内，若有则持续右移左端点并从表中删字符，直到重复字符移出；每次用窗口长度更新答案。
 
-**最终代码**（仓库 `longest-substring-without-repeating-characters.py`，已 AC）：
+**最终代码**（仓库 `003-longest-substring-without-repeating-characters.py`，已 AC）：
 
 ```python
 class Solution:
@@ -208,7 +208,7 @@ class Solution:
 - **链接**：<https://leetcode.cn/problems/longest-palindromic-substring/>
 - **用户思路**：数据范围 `1000`，`O(n²)` 可过，不必上 Manacher。直接枚举回文中心，向两边暴力扩展，注意区分奇数/偶数长度两种情况。
 
-**最终代码**（仓库 `longest-palindromic-substring.py`，已 AC）：
+**最终代码**（仓库 `005-longest-palindromic-substring.py`，已 AC）：
 
 ```python
 class Solution:
@@ -255,7 +255,7 @@ class Solution:
 - **链接**：<https://leetcode.cn/problems/zigzag-conversion/>
 - **用户思路**：要求把字符串按蛇形重排输出。观察发现同一行相邻两字符在原串中的距离只有两种取值，且只与该行行号有关，于是从小到大枚举行号依次填结果，注意边界情况。
 
-**最终代码**（仓库 `zigzag-conversion.py`，已 AC）：
+**最终代码**（仓库 `006-zigzag-conversion.py`，已 AC）：
 
 ```python
 class Solution:
@@ -300,7 +300,7 @@ class Solution:
 - **链接**：<https://leetcode.cn/problems/reverse-integer/>
 - **用户思路**：先统一取绝对值并记录正负号，再从低位到高位逐位取出来翻转，最后还原符号。Python 自带高精度，可直接存超出 32 位 int 范围的中间值。
 
-**最终代码**（仓库 `reverse-integer.py`，已 AC。仓库保存的是「先算后判」这一版；「先判后算」的返修版见下一节）：
+**最终代码**（仓库 `007-reverse-integer.py`，已 AC。仓库保存的是「先算后判」这一版；「先判后算」的返修版见下一节）：
 
 ```python
 class Solution:
@@ -411,7 +411,7 @@ class Solution:
 
 **修复方式**：给整个判断加括号 `elif pos < n and (s[pos] < '0' or s[pos] > '9'):`，更推荐链式比较 `elif pos < n and not ('0' <= s[pos] <= '9'):`，不受优先级干扰。
 
-**最终代码**（仓库 `string-to-integer-atoi.py`；在第四版基础上按平台要求把 `int()` 换成 `ord()`，空串判断用加括号写法）：
+**最终代码**（仓库 `008-string-to-integer-atoi.py`；在第四版基础上按平台要求把 `int()` 换成 `ord()`，空串判断用加括号写法）：
 
 ```python
 class Solution:
@@ -489,7 +489,7 @@ class Solution:
 - 代码细节：`range(n-1, 0, -1)` 不含下标 0 是合理的（右端点必须大于左端点，`j ≥ 1`）；`[0]` 占位元素高度 0、面积为 0，不影响最大值；`c[i] < d[j]` 保证左右次序。手推 `[1,8,6,2,5,4,8,3,7] → 49` ✅。
 - **关键风险**：复杂度是 `O(P×Q)`，值域 10000 时 `P、Q` 最坏都到 10000，乘积 **1e8**；构造"前半段递增到 10000、后半段递减回 1"即达最坏。Python 跑 1e8 次循环通常 5–10 s，而本题限时 1~2 s，大概率 TLE。"值域平方可过"在 C++ 也许勉强，Python 风险很大。
 
-**最终提交版本**（仓库 `container-with-most-water.py`，采纳双指针 `O(n)` 写法）：
+**最终提交版本**（仓库 `011-container-with-most-water.py`，采纳双指针 `O(n)` 写法）：
 
 ```python
 class Solution:
@@ -518,7 +518,7 @@ class Solution:
 - **链接**：<https://leetcode.cn/problems/integer-to-roman/>
 - **用户思路**：从高往低拆位，每位分四种情况讨论——等于 4、等于 9、大于等于 5、其他，依次把符号拼进结果字符串。
 
-**最终代码**（仓库 `integer-to-roman.py`，已 AC）：
+**最终代码**（仓库 `012-integer-to-roman.py`，已 AC）：
 
 ```python
 class Solution:
@@ -640,7 +640,7 @@ if res > limit or (res == limit and x % 10 > last):
 - **链接**：<https://leetcode.cn/problems/3sum/>
 - **用户思路**：排序后枚举最小数，则"中间数增大时最大数一定减小"，可用双指针处理；注意去重——枚举前两个数时都要保证与前一个数不同。
 
-**最终代码**（仓库 `3sum.py`，已 AC；仓库里没有加 `nums[i] > 0` 的剪枝，同样通过）：
+**最终代码**（仓库 `015-3sum.py`，已 AC；仓库里没有加 `nums[i] > 0` 的剪枝，同样通过）：
 
 ```python
 class Solution:
@@ -764,7 +764,7 @@ class Solution:
 
 > 整理者注：第二条意见（"`k` 应重置"）与第 9 题"`k` 只减不增是对的"结论互相矛盾。按单调性，`j` 增大、和增大，所需的最大可用 `k` 只会更小，不重置本身是允许的；这里真正致命的是 `while` 方向写反，使第一段实际上只能记录到"最小 sum"。两条意见一起看时，建议以 `while` 方向的修正为主。
 
-**最终提交版本**（仓库 `3sum-closest.py`，改为单段双指针）：
+**最终提交版本**（仓库 `016-3sum-closest.py`，改为单段双指针）：
 
 ```python
 class Solution:
@@ -800,7 +800,7 @@ class Solution:
 - **链接**：<https://leetcode.cn/problems/letter-combinations-of-a-phone-number/description/>
 - **用户思路**：DFS 模板。先建立按键到字母的映射，再对字符串每一位枚举其对应字母，注意边界。
 
-**最终代码**（仓库 `letter-combinations-of-a-phone-number.py`，已 AC）：
+**最终代码**（仓库 `017-letter-combinations-of-a-phone-number.py`，已 AC）：
 
 ```python
 class Solution:
@@ -844,7 +844,7 @@ class Solution:
 - **链接**：<https://leetcode.cn/problems/4sum/>
 - **用户思路**：思路与三数之和完全一致，双指针移动时注意去重。
 
-**最终代码**（仓库 `4sum.py`，已 AC；即上面这版，未加 `r <= k` 的 `break` 与剪枝）：
+**最终代码**（仓库 `018-4sum.py`，已 AC；即上面这版，未加 `r <= k` 的 `break` 与剪枝）：
 
 ```python
 class Solution:
@@ -909,7 +909,7 @@ class Solution:
 - 用户实测：`[1,2,3,4,5]`、`n = 2` 返回 `[1,3,4,5]`，追问原因。
 - **根因**：第二遍 `while` 里**没有 `tmp = tmp.next`**，`tmp` 一直停在 `head`，`cnt` 却一路累加。`sz-n = 3` 时第 3 轮 `tmp` 仍是节点 1，执行 `节点1.next = 节点3`，**删掉的是节点 2**，得到 `[1,3,4,5]`。
 
-**最终代码**（仓库 `remove-nth-node-from-end-of-list.py`；即补上 `tmp = tmp.next` 后的完整版本）：
+**最终代码**（仓库 `019-remove-nth-node-from-end-of-list.py`；即补上 `tmp = tmp.next` 后的完整版本）：
 
 ```python
 # Definition for singly-linked list.
@@ -961,7 +961,7 @@ return dummy.next
 - **链接**：<https://leetcode.cn/problems/generate-parentheses/>
 - **用户思路**：直接 DFS 枚举合法情况。按括号序列的要求：左括号只要不超过 `n` 个就直接加；右括号只要"前缀中右括号数不超过左括号数"即可。
 
-**最终代码**（仓库 `generate-parentheses.py`，已 AC）：
+**最终代码**（仓库 `022-generate-parentheses.py`，已 AC）：
 
 ```python
 class Solution:
@@ -1057,7 +1057,7 @@ return dummy.next
 
 - 边界核对：`[]`、`[1]` 因 `n <= 1` 提前返回 ✅；`[1,2]`、`[1,2,3]`、`[1,2,3,4]` 死循环 ❌。
 
-**最终代码**（仓库 `swap-nodes-in-pairs.py`，即第三版）：
+**最终代码**（仓库 `024-swap-nodes-in-pairs.py`，即第三版）：
 
 ```python
 # Definition for singly-linked list.
@@ -1201,7 +1201,7 @@ class Solution:
 - 期间审查给过的候选：`res = res + res`、`sum([res, res])`、`res - (-res)`、`res = res << 1`、`other = half; res = half + other`——依次被"等价于 `2*x`""内置聚合""位运算实现乘法"等规则命中。
 - 最终判断：只要辅助函数返回值等价于 `a*b`，不管递归、位移还是别的写法都会被判违规；**不要再在"实现乘法"上绕，直接上位运算倍增减法**。
 
-**最终代码**（仓库 `divide-two-integers.py`，位运算倍增减法，已 AC）：
+**最终代码**（仓库 `029-divide-two-integers.py`，位运算倍增减法，已 AC）：
 
 ```python
 class Solution:
@@ -1293,7 +1293,7 @@ class Solution:
 
 - 其他小点：`if n == 1: return` 可删（`pos=-1`、反转范围 `range(0,1)` 自交换）；三行交换改 `nums[i], nums[j] = nums[j], nums[i]`；`range(n-1, pos+1, -1)` 可写 `range(n-1, pos, -1)`。
 
-**最终代码**（仓库 `next-permutation.py`，即上面修复后的版本）：
+**最终代码**（仓库 `031-next-permutation.py`，即上面修复后的版本）：
 
 ```python
 class Solution:
@@ -1346,7 +1346,7 @@ class Solution:
 - **链接**：<https://leetcode.cn/problems/search-in-rotated-sorted-array/>
 - **用户思路**：先二分找断点，若整体有序则特判；否则 `mid` 要么比 0 大、要么比 `n-1` 小，二者有且仅有一个成立。之后根据 `target` 大小分类讨论，分别在对应段二分查找。
 
-**最终代码**（仓库 `search-in-rotated-sorted-array.py`，已 AC）：
+**最终代码**（仓库 `033-search-in-rotated-sorted-array.py`，已 AC）：
 
 ```python
 class Solution:
@@ -1493,7 +1493,7 @@ right = lower_bound(target + 1) - 1
 return [left, right]
 ```
 
-**最终代码**（仓库 `find-first-and-last-position-of-element-in-sorted-array.py`，沿用你自己的 `px/py` 结构，只修正了初始值与返回）：
+**最终代码**（仓库 `034-find-first-and-last-position-of-element-in-sorted-array.py`，沿用你自己的 `px/py` 结构，只修正了初始值与返回）：
 
 ```python
 class Solution:
@@ -1543,7 +1543,7 @@ class Solution:
 - **用户思路**：分别对每行、每列、每个九宫格记录哈希值，对输入的方阵动态维护即可。
 - **状态**：对话至此结束时用户还没贴代码，AI 按思路给出实现与要点；该题最终已自行完成并提交通过，代码见下。
 
-**最终代码**（仓库 `valid-sudoku.py`，已 AC）：
+**最终代码**（仓库 `036-valid-sudoku.py`，已 AC）：
 
 ```python
 class Solution:
@@ -1723,22 +1723,22 @@ AI 审查意见：<结论；发现的问题；采纳的修改>
 
 ### 最终代码位置
 
-20 份最终代码（均为此题 AC 版本）位于 **`D:\code\python\`**，文件名即 LeetCode 英文 slug，与 20 题一一对应：
+20 份最终代码（均为此题 AC 版本）位于 **`D:\code\python\`**；仓库 `nohandleleft/Python-` 里的文件名加了三位题号前缀，方便按题目顺序排列（本地是不带前缀的 slug 名）。两者内容相同：
 
 | 题号 | 文件名 | 题号 | 文件名 |
 |---|---|---|---|
-| 2 | `add-two-numbers.py` | 19 | `remove-nth-node-from-end-of-list.py` |
-| 3 | `longest-substring-without-repeating-characters.py` | 22 | `generate-parentheses.py` |
-| 5 | `longest-palindromic-substring.py` | 24 | `swap-nodes-in-pairs.py` |
-| 6 | `zigzag-conversion.py` | 29 | `divide-two-integers.py` |
-| 7 | `reverse-integer.py` | 31 | `next-permutation.py` |
-| 8 | `string-to-integer-atoi.py` | 33 | `search-in-rotated-sorted-array.py` |
-| 11 | `container-with-most-water.py` | 34 | `find-first-and-last-position-of-element-in-sorted-array.py` |
-| 12 | `integer-to-roman.py` | 36 | `valid-sudoku.py` |
-| 15 | `3sum.py` | | |
-| 16 | `3sum-closest.py` | | |
-| 17 | `letter-combinations-of-a-phone-number.py` | | |
-| 18 | `4sum.py` | | |
+| 2 | `002-add-two-numbers.py` | 19 | `019-remove-nth-node-from-end-of-list.py` |
+| 3 | `003-longest-substring-without-repeating-characters.py` | 22 | `022-generate-parentheses.py` |
+| 5 | `005-longest-palindromic-substring.py` | 24 | `024-swap-nodes-in-pairs.py` |
+| 6 | `006-zigzag-conversion.py` | 29 | `029-divide-two-integers.py` |
+| 7 | `007-reverse-integer.py` | 31 | `031-next-permutation.py` |
+| 8 | `008-string-to-integer-atoi.py` | 33 | `033-search-in-rotated-sorted-array.py` |
+| 11 | `011-container-with-most-water.py` | 34 | `034-find-first-and-last-position-of-element-in-sorted-array.py` |
+| 12 | `012-integer-to-roman.py` | 36 | `036-valid-sudoku.py` |
+| 15 | `015-3sum.py` | | |
+| 16 | `016-3sum-closest.py` | | |
+| 17 | `017-letter-combinations-of-a-phone-number.py` | | |
+| 18 | `018-4sum.py` | | |
 
 正文里每题的「最终代码」块与上表文件**逐字一致**（写完后逐份比对过），所以照着文档抄不会拿到旧版。为了保留审查过程，正文里另外保留了对话中的早期版本，统一标注为「对话中提交的第一版 / 第二版」——那些是过程记录，不是最终答案。
 
