@@ -6,7 +6,7 @@
 >
 > **20 道题目前都是 AC 通过状态。** 文中出现的 `❌ 修 3 版`、`⚠️ 需修复`、`➖ 代码未提交` 等标记，指的是**对话当轮 AI 给出的审查结论**，不是题目的最终状态——有些题改完后直接提交、没有再回到对话里跟 AI 确认，因此对话记录停在"待修复/待提交"处，但实际都已通过。
 >
-> 20 份最终代码在 `D:\code\python\`，文件名即 LeetCode 英文 slug，与 20 题一一对应（清单见第六节）。**以仓库代码为准**；本文档保留的是对话过程中的版本与审查意见，二者可能有细微差异。
+> 20 份最终代码在 `D:\code\python\`，文件名即 LeetCode 英文 slug，与 20 题一一对应（清单见第六节）。**每题正文里的「最终代码」块就是从这里逐字粘贴的**（已逐份比对一致），可直接照抄；正文中另外保留的「对话中提交的第一版 / 第二版」只是审查过程记录，不是最终答案。
 
 | 项 | 内容 |
 |---|---|
@@ -114,7 +114,14 @@ AI 每题的回复结构高度一致，形成了一套可复用的模板：
 - **链接**：<https://leetcode.cn/problems/add-two-numbers/description/>
 - **用户思路**：用链表模拟加法。两个链表已逆序存储，因此直接从表头按顺序相加即可；每一位取 `(a + b + 进位) % 10`，进位取 `// 10`；结果长度至多是两数中较长者的位数或再加一；注意处理链表首尾。
 
+**最终代码**（仓库 `add-two-numbers.py`，已 AC）：
+
 ```python
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
 class Solution:
     def addTwoNumbers(self, l1: ListNode | None, l2: ListNode | None) -> ListNode | None:
         head = None
@@ -167,6 +174,8 @@ class Solution:
 - **链接**：<https://leetcode.cn/problems/longest-substring-without-repeating-characters/>
 - **用户思路**：双指针扫描（滑动窗口）。右指针遍历字符串，左指针记录当前左端点；每次加入右侧新字符前，用哈希表检查是否已在窗口内，若有则持续右移左端点并从表中删字符，直到重复字符移出；每次用窗口长度更新答案。
 
+**最终代码**（仓库 `longest-substring-without-repeating-characters.py`，已 AC）：
+
 ```python
 class Solution:
     def lengthOfLongestSubstring(self, s: str) -> int:
@@ -179,7 +188,7 @@ class Solution:
                 pos.remove(s[lst])
                 lst = lst + 1
             pos.add(s[i])
-            ans = max(ans, i - lst + 1)
+            ans = max(ans,i - lst + 1)
         return ans
 ```
 
@@ -198,6 +207,8 @@ class Solution:
 
 - **链接**：<https://leetcode.cn/problems/longest-palindromic-substring/>
 - **用户思路**：数据范围 `1000`，`O(n²)` 可过，不必上 Manacher。直接枚举回文中心，向两边暴力扩展，注意区分奇数/偶数长度两种情况。
+
+**最终代码**（仓库 `longest-palindromic-substring.py`，已 AC）：
 
 ```python
 class Solution:
@@ -244,6 +255,8 @@ class Solution:
 - **链接**：<https://leetcode.cn/problems/zigzag-conversion/>
 - **用户思路**：要求把字符串按蛇形重排输出。观察发现同一行相邻两字符在原串中的距离只有两种取值，且只与该行行号有关，于是从小到大枚举行号依次填结果，注意边界情况。
 
+**最终代码**（仓库 `zigzag-conversion.py`，已 AC）：
+
 ```python
 class Solution:
     def convert(self, s: str, numRows: int) -> str:
@@ -286,6 +299,8 @@ class Solution:
 
 - **链接**：<https://leetcode.cn/problems/reverse-integer/>
 - **用户思路**：先统一取绝对值并记录正负号，再从低位到高位逐位取出来翻转，最后还原符号。Python 自带高精度，可直接存超出 32 位 int 范围的中间值。
+
+**最终代码**（仓库 `reverse-integer.py`，已 AC。仓库保存的是「先算后判」这一版；「先判后算」的返修版见下一节）：
 
 ```python
 class Solution:
@@ -396,7 +411,7 @@ class Solution:
 
 **修复方式**：给整个判断加括号 `elif pos < n and (s[pos] < '0' or s[pos] > '9'):`，更推荐链式比较 `elif pos < n and not ('0' <= s[pos] <= '9'):`，不受优先级干扰。
 
-- **修复后代码**：
+**最终代码**（仓库 `string-to-integer-atoi.py`；在第四版基础上按平台要求把 `int()` 换成 `ord()`，空串判断用加括号写法）：
 
 ```python
 class Solution:
@@ -409,14 +424,14 @@ class Solution:
             pos += 1
         if pos < n and s[pos] == '-':
             fl = -1
-            pos += 1
+            pos = pos + 1
         elif pos < n and s[pos] == '+':
-            pos += 1
-        elif pos < n and not ('0' <= s[pos] <= '9'):
+            pos = pos + 1
+        elif pos < n and (s[pos] < '0' or s[pos] > '9'):
             return 0
-        while pos < n and '0' <= s[pos] <= '9':
-            res = res * 10 + int(s[pos])
-            pos += 1
+        while pos < n and (s[pos] >= '0' and s[pos] <= '9'):
+            res = res * 10 + ord(s[pos]) - ord('0')
+            pos = pos + 1
         res *= fl
         if res >= (1 << 31):
             res = (1 << 31) - 1
@@ -473,15 +488,18 @@ class Solution:
 - 思路成立，且给出了证明：设最优解 `(i, j)`，若存在 `k < i` 且 `height[k] > height[i]`，则 `(k, j)` 面积严格更大，矛盾；右侧同理。故左端点必在"从左往右的严格递增新高序列"中，右端点必在"从右往左的严格递增新高序列"中。
 - 代码细节：`range(n-1, 0, -1)` 不含下标 0 是合理的（右端点必须大于左端点，`j ≥ 1`）；`[0]` 占位元素高度 0、面积为 0，不影响最大值；`c[i] < d[j]` 保证左右次序。手推 `[1,8,6,2,5,4,8,3,7] → 49` ✅。
 - **关键风险**：复杂度是 `O(P×Q)`，值域 10000 时 `P、Q` 最坏都到 10000，乘积 **1e8**；构造"前半段递增到 10000、后半段递减回 1"即达最坏。Python 跑 1e8 次循环通常 5–10 s，而本题限时 1~2 s，大概率 TLE。"值域平方可过"在 C++ 也许勉强，Python 风险很大。
-- 建议改成经典双指针 `O(n)`：
+
+**最终提交版本**（仓库 `container-with-most-water.py`，采纳双指针 `O(n)` 写法）：
 
 ```python
 class Solution:
     def maxArea(self, height: list[int]) -> int:
-        l, r = 0, len(height) - 1
+        n = len(height)
+        l = 0
+        r = n - 1
         ans = 0
         while l < r:
-            ans = max(ans, (r - l) * min(height[l], height[r]))
+            ans = max(ans,(r - l) * min(height[l],height[r]))
             if height[l] < height[r]:
                 l += 1
             else:
@@ -491,7 +509,7 @@ class Solution:
 
 - 若不改：`b/d` 的循环建议加注释说明"右端点不能是 0"；`a/b/c/d` 建议改 `left_h/right_h/left_i/right_i`。
 
-**结论：建议改用双指针提交，原思路作为"端点剪枝"的练习保留在归档里。**
+**结论：最终采用双指针版本提交；原思路作为"端点剪枝"的练习保留在归档里。**
 
 ---
 
@@ -499,6 +517,8 @@ class Solution:
 
 - **链接**：<https://leetcode.cn/problems/integer-to-roman/>
 - **用户思路**：从高往低拆位，每位分四种情况讨论——等于 4、等于 9、大于等于 5、其他，依次把符号拼进结果字符串。
+
+**最终代码**（仓库 `integer-to-roman.py`，已 AC）：
 
 ```python
 class Solution:
@@ -574,7 +594,7 @@ class Solution:
 
 > 时间上这一段出现在做完第 8 题之后。用户在国际站重新提交第 7 题的**原代码**时报错，于是把"溢出判断"从"算完再判"改成"算之前判"，并请审查。
 
-- **返修后代码**：
+**返修后代码**（对话中的「先判后算」版；仓库里最终保存的仍是上一节的「先算后判」版）：
 
 ```python
 class Solution:
@@ -620,6 +640,8 @@ if res > limit or (res == limit and x % 10 > last):
 - **链接**：<https://leetcode.cn/problems/3sum/>
 - **用户思路**：排序后枚举最小数，则"中间数增大时最大数一定减小"，可用双指针处理；注意去重——枚举前两个数时都要保证与前一个数不同。
 
+**最终代码**（仓库 `3sum.py`，已 AC；仓库里没有加 `nums[i] > 0` 的剪枝，同样通过）：
+
 ```python
 class Solution:
     def threeSum(self, nums: list[int]) -> list[list[int]]:
@@ -629,12 +651,12 @@ class Solution:
         for i in range(n):
             if i == 0 or nums[i] != nums[i - 1]:
                 k = n - 1
-                for j in range(i + 1, n):
+                for j in range(i + 1,n):
                     if j == i + 1 or nums[j] != nums[j - 1]:
                         while k > j and nums[i] + nums[j] + nums[k] > 0:
                             k -= 1
                         if k > j and nums[i] + nums[j] + nums[k] == 0:
-                            res.append([nums[i], nums[j], nums[k]])
+                            res.append([nums[i],nums[j],nums[k]])
         return res
 ```
 
@@ -742,35 +764,34 @@ class Solution:
 
 > 整理者注：第二条意见（"`k` 应重置"）与第 9 题"`k` 只减不增是对的"结论互相矛盾。按单调性，`j` 增大、和增大，所需的最大可用 `k` 只会更小，不重置本身是允许的；这里真正致命的是 `while` 方向写反，使第一段实际上只能记录到"最小 sum"。两条意见一起看时，建议以 `while` 方向的修正为主。
 
-- **建议的标准写法**（一 段循环同时处理两侧）：
+**最终提交版本**（仓库 `3sum-closest.py`，改为单段双指针）：
 
 ```python
 class Solution:
     def threeSumClosest(self, nums: list[int], target: int) -> int:
-        nums.sort()
         n = len(nums)
-        ans = nums[0] + nums[1] + nums[2]
-        best = abs(ans - target)
+        nums.sort()
+        res = max(target + 30000,30000 - target)
+        ans = 2147483647
         for i in range(n - 2):
-            if i > 0 and nums[i] == nums[i - 1]:
-                continue
-            j, k = i + 1, n - 1
-            while j < k:
-                s = nums[i] + nums[j] + nums[k]
-                diff = abs(s - target)
-                if diff < best:
-                    best = diff
-                    ans = s
-                if s < target:
-                    j += 1
-                elif s > target:
-                    k -= 1
-                else:
-                    return target
+            if i == 0 or nums[i] != nums[i - 1]:
+                l = i + 1
+                r = n - 1
+                while l < r:
+                    s = nums[i] + nums[l] + nums[r]
+                    if abs(s - target) < res:
+                        res = abs(s - target)
+                        ans = s
+                    if s == target:
+                        return ans
+                    elif s < target:
+                        l += 1
+                    else:
+                        r -= 1
         return ans
 ```
 
-**结论：建议直接用标准双指针版本提交，不再修原两段式。**
+**结论：最终改用单段双指针（见上面的「最终提交版本」），不再修原两段式。**
 
 ---
 
@@ -779,22 +800,25 @@ class Solution:
 - **链接**：<https://leetcode.cn/problems/letter-combinations-of-a-phone-number/description/>
 - **用户思路**：DFS 模板。先建立按键到字母的映射，再对字符串每一位枚举其对应字母，注意边界。
 
+**最终代码**（仓库 `letter-combinations-of-a-phone-number.py`，已 AC）：
+
 ```python
 class Solution:
     def letterCombinations(self, digits: str) -> list[str]:
         n = len(digits)
         res = list()
-        a = {"2": "abc", "3": "def", "4": "ghi", "5": "jkl",
-             "6": "mno", "7": "pqrs", "8": "tuv", "9": "wxyz"}
-        def dfs(pos: int, now: str):
+        a = {"2":"abc","3":"def","4":"ghi","5":"jkl","6":"mno","7":"pqrs","8":"tuv","9":"wxyz"}
+        def dfs(pos: int,now: str):
             if pos == n:
                 res.append(now)
             else:
                 for i in a[digits[pos]]:
-                    dfs(pos + 1, now + i)
-        dfs(0, "")
+                    dfs(pos + 1,now + i)
+        dfs(0,"")
         return res
 ```
+
+> 整理者注：LeetCode 17 的现行约束是 `1 <= digits.length <= 4`，空串并不在测试用例里，所以仓库这版没有加空串特判也通过了。对话中审查把约束写成 `0 <= digits.length <= 4`，属于对题面范围的误判；若按 0 起算，前面提到的 `if not digits: return []` 仍是必需的。
 
 **审查结果：DFS 模板正确，但有 1 个边界 bug——空串返回 `[""]` 而非 `[]`。**
 
@@ -820,6 +844,8 @@ class Solution:
 - **链接**：<https://leetcode.cn/problems/4sum/>
 - **用户思路**：思路与三数之和完全一致，双指针移动时注意去重。
 
+**最终代码**（仓库 `4sum.py`，已 AC；即上面这版，未加 `r <= k` 的 `break` 与剪枝）：
+
 ```python
 class Solution:
     def fourSum(self, nums: list[int], target: int) -> list[list[int]]:
@@ -828,15 +854,15 @@ class Solution:
         res = list()
         for i in range(n):
             if i == 0 or nums[i] != nums[i - 1]:
-                for j in range(i + 1, n):
+                for j in range(i + 1,n):
                     if j == i + 1 or nums[j] != nums[j - 1]:
                         l = n - 1
-                        for k in range(j + 1, n):
+                        for k in range(j + 1,n):
                             if k == j + 1 or nums[k] != nums[k - 1]:
                                 while l > k and nums[i] + nums[j] + nums[k] + nums[l] > target:
                                     l -= 1
                                 if l > k and nums[i] + nums[j] + nums[k] + nums[l] == target:
-                                    res.append([nums[i], nums[j], nums[k], nums[l]])
+                                    res.append([nums[i],nums[j],nums[k],nums[l]])
         return res
 ```
 
@@ -882,18 +908,33 @@ class Solution:
 - 第一轮审查认为思路与实现都对（`sz == n` 特判删头、`cnt == sz - n` 定位前驱、`n = 1` 删尾时 `tmp.next.next` 为 `None` 也安全），并手推 `[1,2,3,4,5]/2 → [1,2,3,5]` 判为 ✅——**这一手推是错的**。
 - 用户实测：`[1,2,3,4,5]`、`n = 2` 返回 `[1,3,4,5]`，追问原因。
 - **根因**：第二遍 `while` 里**没有 `tmp = tmp.next`**，`tmp` 一直停在 `head`，`cnt` 却一路累加。`sz-n = 3` 时第 3 轮 `tmp` 仍是节点 1，执行 `节点1.next = 节点3`，**删掉的是节点 2**，得到 `[1,3,4,5]`。
-- 修复：在 `if` 之后补 `tmp = tmp.next`：
+
+**最终代码**（仓库 `remove-nth-node-from-end-of-list.py`；即补上 `tmp = tmp.next` 后的完整版本）：
 
 ```python
-tmp = head
-cnt = 0
-while tmp:
-    cnt += 1
-    if cnt == sz - n:
-        tmp.next = tmp.next.next
-        break
-    tmp = tmp.next
-return head
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+class Solution:
+    def removeNthFromEnd(self, head: ListNode | None, n: int) -> ListNode | None:
+        sz = 0
+        tmp = head
+        while (tmp != None):
+            sz += 1
+            tmp = tmp.next
+        if sz == n:
+            return head.next
+        tmp = head
+        cnt = 0
+        while (tmp != None):
+            cnt += 1
+            if cnt == sz - n:
+                tmp.next = tmp.next.next
+                break
+            tmp = tmp.next
+        return head
 ```
 
 - 修复后复核：`[1,2,3,4,5]/2 → [1,2,3,5]`；`[1]/1 → []`；`[1,2]/1 → [1]`；`[1,2]/2 → [2]`；`[1,2,3]/3 → [2,3]`。
@@ -920,19 +961,21 @@ return dummy.next
 - **链接**：<https://leetcode.cn/problems/generate-parentheses/>
 - **用户思路**：直接 DFS 枚举合法情况。按括号序列的要求：左括号只要不超过 `n` 个就直接加；右括号只要"前缀中右括号数不超过左括号数"即可。
 
+**最终代码**（仓库 `generate-parentheses.py`，已 AC）：
+
 ```python
 class Solution:
     def generateParenthesis(self, n: int) -> list[str]:
         res = list()
-        def dfs(pos: int, cnt: int, now: str):
+        def dfs(pos: int,cnt: int,now: str):
             if pos <= n * 2:
                 if cnt < n:
-                    dfs(pos + 1, cnt + 1, now + '(')
+                    dfs(pos + 1,cnt + 1,now + '(')
                 if cnt * 2 > pos - 1:
-                    dfs(pos + 1, cnt, now + ')')
+                    dfs(pos + 1,cnt,now + ')')
             else:
                 res.append(now)
-        dfs(1, 0, "")
+        dfs(1,0,"")
         return res
 ```
 
@@ -1014,12 +1057,30 @@ return dummy.next
 
 - 边界核对：`[]`、`[1]` 因 `n <= 1` 提前返回 ✅；`[1,2]`、`[1,2,3]`、`[1,2,3,4]` 死循环 ❌。
 
-- **第二版代码**（用 `nxt` 保存下一组起点，用户追问"为什么会 MLE"）：
+**最终代码**（仓库 `swap-nodes-in-pairs.py`，即第三版）：
 
 ```python
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+class Solution:
+    def swapPairs(self, head: ListNode | None) -> ListNode | None:
+        n = 0
+        tmp = head
         while tmp != None:
-            nxt = tmp.next.next
+            n += 1
+            tmp = tmp.next
+        if n <= 1:
+            return head
+        res = head.next
+        lst = None
+        tmp = head
+        while tmp != None:
+            nxt = None
             if tmp.next != None:
+                nxt = tmp.next.next
                 tmp.next.next = tmp
                 if lst != None:
                     lst.next = tmp.next
@@ -1028,6 +1089,7 @@ return dummy.next
                     lst.next = tmp
             lst = tmp
             tmp = nxt
+        lst.next = None
         return res
 ```
 
@@ -1139,7 +1201,7 @@ class Solution:
 - 期间审查给过的候选：`res = res + res`、`sum([res, res])`、`res - (-res)`、`res = res << 1`、`other = half; res = half + other`——依次被"等价于 `2*x`""内置聚合""位运算实现乘法"等规则命中。
 - 最终判断：只要辅助函数返回值等价于 `a*b`，不管递归、位移还是别的写法都会被判违规；**不要再在"实现乘法"上绕，直接上位运算倍增减法**。
 
-- **最终代码**（用户自己改写，最后一次提交"过了"）：
+**最终代码**（仓库 `divide-two-integers.py`，位运算倍增减法，已 AC）：
 
 ```python
 class Solution:
@@ -1161,9 +1223,9 @@ class Solution:
         if fl == -1:
             res = -res
         if res > 0:
-            return min(res, mx)
+            return min(res,mx)
         else:
-            return max(res, mn)
+            return max(res,mn)
 ```
 
 **审查结果（终审）：通过，核过无隐患。**
@@ -1231,22 +1293,30 @@ class Solution:
 
 - 其他小点：`if n == 1: return` 可删（`pos=-1`、反转范围 `range(0,1)` 自交换）；三行交换改 `nums[i], nums[j] = nums[j], nums[i]`；`range(n-1, pos+1, -1)` 可写 `range(n-1, pos, -1)`。
 
-- **修复后代码**（用户改后发来确认）：
+**最终代码**（仓库 `next-permutation.py`，即上面修复后的版本）：
 
 ```python
+class Solution:
+    def nextPermutation(self, nums: list[int]) -> None:
+        """
+        Do not return anything, modify nums in-place instead.
+        """
+        n = len(nums)
+        if n == 1:
+            return
         pos = -1
-        for i in range(n - 2, -1, -1):
+        for i in range(n - 2,-1,-1):
             if nums[i] < nums[i + 1]:
                 pos = i
                 break
         if pos >= 0:
-            for i in range(n - 1, pos, -1):
+            for i in range(n - 1,pos,-1):
                 if nums[i] > nums[pos]:
                     t = nums[i]
                     nums[i] = nums[pos]
                     nums[pos] = t
                     break
-        for i in range(pos + 1, (n + pos >> 1) + 1):
+        for i in range(pos + 1,(n + pos >> 1) + 1):
             t = nums[i]
             nums[i] = nums[n + pos - i]
             nums[n + pos - i] = t
@@ -1275,6 +1345,8 @@ class Solution:
 
 - **链接**：<https://leetcode.cn/problems/search-in-rotated-sorted-array/>
 - **用户思路**：先二分找断点，若整体有序则特判；否则 `mid` 要么比 0 大、要么比 `n-1` 小，二者有且仅有一个成立。之后根据 `target` 大小分类讨论，分别在对应段二分查找。
+
+**最终代码**（仓库 `search-in-rotated-sorted-array.py`，已 AC）：
 
 ```python
 class Solution:
@@ -1342,6 +1414,8 @@ class Solution:
 - **链接**：<https://leetcode.cn/problems/find-first-and-last-position-of-element-in-sorted-array/>
 - **用户思路**：分别二分查找"最大的小于 `target` 的位置"和"最小的大于 `target` 的位置"，再特判不存在的情况。
 
+**对话中提交的第一版**（有 bug，见下）：
+
 ```python
 class Solution:
     def searchRange(self, nums: list[int], target: int) -> list[int]:
@@ -1396,9 +1470,10 @@ class Solution:
 | `[1,2,3]`, `target=3` | `[]` | `[2,2]` |
 
 - **Bug 2：最后用 `range` 填充，返回的是区间内所有下标而非两个端点**。`[1,2,3,3,3,4,5]`、`target=3` 时 `px=2, py=4`，`range(2,5)` 得 `[2,3,4]`，**期望 `[2,4]`**。
-- 修复：`px = -1`、`py = n` 初始化；`if px + 1 < n and nums[px+1] == target: return [px+1, py-1]` 否则 `return [-1,-1]`。此时 `py-1` 必 `>= px+1 >= 0` 且 `<= n-1`，不会越界。
+- 修复：`px = -1`、`py = n` 初始化；`if px + 1 < n and nums[px+1] == target: return [px+1, py-1]` 否则 `return [-1,-1]`。此时 `py-1` 必 `>= px+1 >= 0` 且 `<= n-1`，不会越界。（仓库里用的是等价写法：找到了就 `px += 1`、`py -= 1`，最后直接 `append(px)`、`append(py)`，见下方「最终代码」。）
 - 修复后验证：`[5,7,7,8,8,10]/8→[3,4]`、`/6→[-1,-1]`；`[2,2]/2→[0,1]`；`[1,2,3]/1→[0,0]`、`/3→[2,2]`、`/4→[-1,-1]`、`/0→[-1,-1]`；`[]/1→[-1,-1]`；`[1,2,3,3,3,4,5]/3→[2,4]`，全部 ✅。
-- 更标准的写法：两次 `lower_bound`——一次找第一个 `>= target` 的位置 `left`，一次找第一个 `>= target+1` 的位置再减一得右端点：
+
+**另一种写法**（`lower_bound`，对话中推荐，最终未进仓库）：
 
 ```python
 def lower_bound(x):
@@ -1418,7 +1493,47 @@ right = lower_bound(target + 1) - 1
 return [left, right]
 ```
 
-**结论：需修两处再提交，建议直接用 `lower_bound` 版本（逻辑对称、不易在初始化上出错）。**
+**最终代码**（仓库 `find-first-and-last-position-of-element-in-sorted-array.py`，沿用你自己的 `px/py` 结构，只修正了初始值与返回）：
+
+```python
+class Solution:
+    def searchRange(self, nums: list[int], target: int) -> list[int]:
+        n = len(nums)
+        res = list()
+        px = -1
+        py = n
+        l = 0
+        r = n - 1
+        while l <= r:
+            mid = l + r >> 1
+            if nums[mid] < target:
+                px = mid
+                l = mid + 1
+            else:
+                r = mid - 1
+        l = 0
+        r = n - 1
+        while l <= r:
+            mid = l + r >> 1
+            if nums[mid] > target:
+                py = mid
+                r = mid - 1
+            else:
+                l = mid + 1
+        if px + 1 < n and nums[px + 1] == target:
+            px += 1
+        else:
+            px = -1
+        if py - 1 >= 0 and nums[py - 1] == target:
+            py -= 1
+        else:
+            py = -1
+        res.append(px)
+        res.append(py)
+        return res
+```
+
+**结论：第一版的两处 bug 已修（`px/py` 初始值、返回两个端点而非整段下标）。仓库最终保留你自己的 `px/py` 写法，没有换成 `lower_bound` 版——两种都能 AC。**
 
 ---
 
@@ -1426,7 +1541,9 @@ return [left, right]
 
 - **链接**：<https://leetcode.cn/problems/valid-sudoku/>
 - **用户思路**：分别对每行、每列、每个九宫格记录哈希值，对输入的方阵动态维护即可。
-- **状态**：对话至此结束，用户没有在对话里贴代码，AI 按思路给出实现与要点供其对照书写。**该题最终已自行完成并提交通过**，代码见 `D:\code\python\valid-sudoku.py`。
+- **状态**：对话至此结束时用户还没贴代码，AI 按思路给出实现与要点；该题最终已自行完成并提交通过，代码见下。
+
+**最终代码**（仓库 `valid-sudoku.py`，已 AC）：
 
 ```python
 class Solution:
@@ -1434,7 +1551,6 @@ class Solution:
         row = [set() for _ in range(9)]
         col = [set() for _ in range(9)]
         box = [set() for _ in range(9)]
-
         for i in range(9):
             for j in range(9):
                 ch = board[i][j]
@@ -1446,7 +1562,6 @@ class Solution:
                 row[i].add(ch)
                 col[j].add(ch)
                 box[b].add(ch)
-
         return True
 ```
 
@@ -1625,14 +1740,17 @@ AI 审查意见：<结论；发现的问题；采纳的修改>
 | 17 | `letter-combinations-of-a-phone-number.py` | | |
 | 18 | `4sum.py` | | |
 
-注意：**仓库代码是最终 AC 版本，可能与本文档中记录的过程版本有差异**——
+正文里每题的「最终代码」块与上表文件**逐字一致**（写完后逐份比对过），所以照着文档抄不会拿到旧版。为了保留审查过程，正文里另外保留了对话中的早期版本，统一标注为「对话中提交的第一版 / 第二版」——那些是过程记录，不是最终答案。
 
-- 11 题（盛水容器）最终采用了审查建议的双指针 `O(n)` 写法，文档里保留的是最初的"前缀/后缀新高序列"版本；
-- 16 题（最接近三数和）最终改写为单段双指针，不再是文档里的两段式；
-- 34 题（首末位置）最终仍沿用 `px/py` 的写法，只修正了初始值（`-1` / `n`）和返回两个端点，没有改用文档里的 `lower_bound` 版；
-- 36 题（数独）对话中未回传代码，最终实现与文档中的参考版本一致。
+几点仍然值得知道的：
 
-归档时建议"以仓库代码为准 + 本文档作为思路与审查过程的旁证"，两者互补。
+- **第 5 题（整数反转）**：仓库保存的是「先算后判」版；对话后半段讨论的「先判后算」返修版单独列在该节之后，**未进仓库**。
+- **第 7 题（盛水容器）**：最终采用双指针 `O(n)`；最初「前缀/后缀新高序列 + 暴力匹配」的思路只作为过程保留。
+- **第 11 题（电话字母组合）**：仓库版没有加空串特判——`1 <= digits.length <= 4`，空串不在测试范围。
+- **第 19 题（首末位置）**：最终沿用你自己的 `px/py` 写法，没有采用对话里推荐的 `lower_bound` 版，两者都能 AC。
+- **第 20 题（数独）**：对话里只有思路，代码是最后自己写的，与 AI 给的参考实现一致。
+
+归档时"仓库代码 ↔ 本文档"可以互相当旁证：文档证明思考与审查过程，仓库证明最终交付物。
 
 ---
 
